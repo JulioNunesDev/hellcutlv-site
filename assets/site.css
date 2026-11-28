@@ -318,9 +318,13 @@ details p { color: var(--muted); margin: 10px 0 0; }
 .balao.hide { opacity: 0; transform: scale(.6); pointer-events: none; }
 .balao.pop { animation: pop .45s cubic-bezier(.3,1.6,.5,1); }
 @keyframes pop { from { transform: scale(.4); opacity: 0; } }
-.wa-float { position: fixed; right: 14px; bottom: 14px; z-index: 60; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%;
+.wa-float, .ig-float { position: fixed; right: 14px; bottom: 14px; z-index: 60; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%;
   background: #25d366; color: #06200f; box-shadow: 0 12px 30px rgba(0,0,0,.45); }
-.wa-float svg { width: 26px; height: 26px; }
+.wa-float svg, .ig-float svg { width: 26px; height: 26px; }
+/* botão flutuante do Instagram (28/11): @julionunesyt */
+.ig-float { color: #fff; background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+  transition: transform .2s; }
+.ig-float:hover { transform: scale(1.07); }
 
 /* linhas que deslizam de lado: arrastar com o mouse + sombra na borda que ainda tem conteúdo */
 .drag { cursor: grab; }
