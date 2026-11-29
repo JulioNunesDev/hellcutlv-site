@@ -211,3 +211,21 @@
     ST.refresh();
   });
 })();
+
+
+// Celular do topo: compilado de cortes reais. Toca mudo (o navegador só deixa som depois de um clique);
+// "Ouvir" liga o som. Se o vídeo não carregar, volta a animação desenhada.
+(() => {
+  const v = document.querySelector(".phone-video");
+  const b = document.querySelector(".phone-sound");
+  if (!v || !b) return;
+  const fail = () => { v.classList.add("off"); b.classList.add("off"); };
+  v.addEventListener("error", fail);
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); }
+  b.addEventListener("click", () => {
+    v.muted = !v.muted;
+    if (!v.muted) { v.currentTime = v.currentTime; v.play().catch(() => {}); }
+    b.textContent = v.muted ? "🔇 Ouvir" : "🔊 Som ligado";
+    b.setAttribute("aria-label", v.muted ? "Ouvir os cortes" : "Tirar o som");
+  });
+})();
