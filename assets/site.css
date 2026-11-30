@@ -246,8 +246,9 @@ main { overflow: hidden; }
 .res-shot img { display: block; width: 100%; height: auto; border-radius: 14px; }
 @media (min-width: 980px) { .res-wrap { grid-template-columns: .9fr 1.1fr; gap: 48px; } }
 .shot { margin: 0; width: min(82vw, 560px); scroll-snap-align: center; border-radius: 22px; padding: 12px; background: var(--surface); border: 1px solid var(--line); }
-.shot img { display: block; width: 100%; height: 300px; object-fit: cover; object-position: top left; border-radius: 14px;
+.shot img, .shot video { display: block; width: 100%; height: 300px; object-fit: cover; object-position: top left; border-radius: 14px;
   background: linear-gradient(135deg, var(--hell), var(--hell-2)); }
+.shot video { object-position: center; }
 .shot figcaption { padding: 12px 6px 2px; color: var(--muted); font-size: .92rem; }
 .shot figcaption b { display: block; color: var(--text); font-size: 1.05rem; }
 
@@ -361,7 +362,7 @@ details p { color: var(--muted); margin: 10px 0 0; }
   .fgrid { grid-template-columns: repeat(2, 1fr); }
   .ftabs { flex-wrap: wrap; overflow: visible; }
   .community { grid-template-columns: 1fr auto; padding: 34px; }
-  .shot img { height: 360px; }
+  .shot img, .shot video { height: 360px; }
   .robo-btn { width: 78px; height: 78px; }
   .balao { font-size: .88rem; max-width: 280px; }
 }
